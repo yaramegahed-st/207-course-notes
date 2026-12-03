@@ -1,3 +1,5 @@
+import java.util.Arrays;
+
 /**
  * Exercise (Chapter 1: Introduction to Java) — Strings and StringBuilder.
  *
@@ -26,6 +28,12 @@ public class FirstLetters {
      */
     public static String firstLetters(String words) {
         // TODO: complete
-        return "";
+        String words_arr[] = words.split(" ");
+        String new_word = "";
+        for (int i = 0; i < words_arr.length; i++) {
+            String word = words_arr[i];
+            new_word = new_word + word.charAt(0);
+        }
+        return new_word;
     }
 }

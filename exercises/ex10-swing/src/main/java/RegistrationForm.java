@@ -1,10 +1,7 @@
 import java.awt.FlowLayout;
-import javax.swing.JButton;
-import javax.swing.JFrame;
-import javax.swing.JLabel;
-import javax.swing.JPanel;
-import javax.swing.JTextField;
-import javax.swing.SwingUtilities;
+import javax.swing.*;
+import java.awt.event.ActionEvent;
+import java.awt.event.ActionListener;
 
 /**
  * Exercise (Chapter 4: GUIs with Swing) — matching a layout.
@@ -32,13 +29,45 @@ public class RegistrationForm {
    * @return the form's root panel
    */
   public static JPanel buildForm() {
-    JPanel panel = new JPanel(new FlowLayout());
-    panel.add(new JLabel("First name:"));
-    panel.add(new JTextField(12));
-    panel.add(new JLabel("Last name:"));
-    panel.add(new JTextField(12));
-    panel.add(new JButton("Submit"));
-    panel.add(new JButton("Cancel"));
+    JPanel panel = new JPanel();
+    JPanel firstNamePanel = new JPanel();
+    JPanel lastNamePanel = new JPanel();
+    JPanel buttonPanel = new JPanel();
+
+    JButton submit = new JButton("Submit");
+    JButton cancel = new JButton("Cancel");
+
+    JTextField firstNameField = new JTextField(12);
+    JTextField lastNameField = new JTextField(12);
+
+    firstNamePanel.add(new JLabel("First name:"));
+    firstNamePanel.add(firstNameField);
+    lastNamePanel.add(new JLabel("Last name:"));
+    lastNamePanel.add(lastNameField);
+    buttonPanel.add(submit);
+    buttonPanel.add(cancel);
+
+    submit.addActionListener(new ActionListener() {
+        @Override
+        public void actionPerformed(ActionEvent e) {
+            String firstName = firstNameField.getText();
+            String lastName = lastNameField.getText();
+            JOptionPane.showMessageDialog(null, "Hello " + firstName + " " + lastName);
+        }
+    });
+
+    cancel.addActionListener(new ActionListener() {
+        @Override
+        public void actionPerformed(ActionEvent e) {
+            firstNameField.setText("");
+            lastNameField.setText("");
+        }
+    });
+
+    panel.setLayout(new BoxLayout(panel, BoxLayout.Y_AXIS));
+    panel.add(firstNamePanel);
+    panel.add(lastNamePanel);
+    panel.add(buttonPanel);
     return panel;
   }
 

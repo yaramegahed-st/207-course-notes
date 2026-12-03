@@ -19,11 +19,11 @@ public class Word implements Comparable<Word> {
    */
   public Word(String text) {
     this.text = text;
-  }
+  }  //constructor
 
   public String getText() {
     return text;
-  }
+  }       // getter
 
   /**
    * Compares this word with {@code other} by length. Returns a negative number
@@ -38,6 +38,8 @@ public class Word implements Comparable<Word> {
   public int compareTo(Word other) {
     // TODO: String has a .length() method. The difference of the two lengths is
     //       already negative / zero / positive in the right cases.
-    return 0;
+    String s1 = this.getText();
+    String s2 = other.getText();
+    return s1.length() - s2.length();
   }
 }
