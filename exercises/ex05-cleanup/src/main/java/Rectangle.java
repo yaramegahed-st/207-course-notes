@@ -1,6 +1,6 @@
 /**
- * A rectangle with a width and a height.
- */
+    * A rectangle with a width and a height.
+    */
 public class Rectangle {
 
     private double width;
