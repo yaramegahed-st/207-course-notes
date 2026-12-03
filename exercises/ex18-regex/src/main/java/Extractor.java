@@ -102,6 +102,6 @@ public class Extractor {
    */
   public static String maskEmails(String text) {
     Matcher matcher = EMAIL.matcher(text);
-    return matcher.replaceAll(MASK);
+    return matcher.replaceAll(MASK);  //added
   }
 }
